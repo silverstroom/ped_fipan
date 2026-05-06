@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano Editoriale Annuale | Fipan SRL | A cura di Salvo Bilotti</title>
+<style>
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    /* Brand LP */
+    --lp-primary: #1B3A5C;
+    --lp-secondary: #2E5A8C;
+    --lp-accent: #C9A961;
+    --lp-soft: #F2F5F9;
+    /* Brand Fipan */
+    --fipan-primary: #E30613;
+    --fipan-secondary: #B40410;
+    --fipan-soft: #FFF3F4;
+    /* Neutrali */
+    --black: #0F0F0F;
+    --gray-900: #1A1A1A;
+    --gray-700: #3D3D3D;
+    --gray-500: #6B6B6B;
+    --gray-400: #8A8A8A;
+    --gray-300: #C5C5C5;
+    --gray-200: #E5E5E5;
+    --gray-100: #F4F4F4;
+    --gray-50: #FAFAFA;
+    --white: #FFFFFF;
+
+    /* Categorie LP Group */
+    --cat-lp-prodotti: #2E5A8C;
+    --cat-lp-filiera: #5A7A4F;
+    --cat-lp-poli: #9A6B3D;
+    --cat-lp-clienti: #8E4585;
+    --cat-lp-nautica: #1F6E8C;
+    --cat-lp-certificazioni: #4A7C59;
+    --cat-lp-eventi: #C49B3D;
+    --cat-lp-bts: #6B5B95;
+    --cat-lp-istituzionale: #1B3A5C;
+    --cat-lp-mercato: #B85C38;
+    --cat-lp-education: #2D6A4F;
+
+    /* Categorie Fipan */
+    --cat-fp-decori: #E30613;
+    --cat-fp-supporti: #6B4F39;
+    --cat-fp-clienti: #8E4585;
+    --cat-fp-stabilimento: #4A7C59;
+    --cat-fp-applicazioni: #2E5A8C;
+    --cat-fp-trend: #C49B3D;
+    --cat-fp-education: #2D6A4F;
+    --cat-fp-istituzionale: #1A1A1A;
+    --cat-fp-certificazioni: #5A7A4F;
+    --cat-fp-eventi: #9A6B3D;
+    --cat-fp-madeinitaly: #E30613;
+  }
+
+  body {
+    font-family: Calibri, "Trebuchet MS", -apple-system, sans-serif;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
+
+  /* HEADER */
+  .top-header {
+    color: var(--white);
+    padding: 36px 0;
+  }
+  .top-header.lp { background: linear-gradient(135deg, var(--lp-primary) 0%, #0F2540 100%); border-bottom: 4px solid var(--lp-accent); }
+  .top-header.fp { background: linear-gradient(135deg, var(--fipan-primary) 0%, var(--fipan-secondary) 100%); border-bottom: 4px solid var(--gray-900); }
+  .top-header-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+  .top-header h1 { font-size: 26px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .top-header .subtitle { font-size: 14px; opacity: 0.9; font-weight: 400; }
+  .top-header .meta { text-align: right; font-size: 12px; opacity: 0.85; line-height: 1.7; }
+  .top-header .meta strong { opacity: 1; }
+
+  .brand-banner {
+    background: var(--white);
+    padding: 28px 0;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .brand-banner-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand-banner .brand-info {
+    display: flex; align-items: center; gap: 18px;
+  }
+  .brand-banner .brand-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 2.5px; color: var(--gray-500); margin-bottom: 4px;
+  }
+  .brand-banner .brand-name { font-size: 22px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+  .brand-banner .brand-name.lp { color: var(--lp-primary); }
+  .brand-banner .brand-name.fp { color: var(--fipan-primary); }
+  .brand-banner .brand-desc { font-size: 13.5px; color: var(--gray-500); }
+  .brand-banner img { height: 56px; }
+
+  /* SEZIONI */
+  .brand-section { padding: 50px 0; }
+  .section-block { background: var(--white); border-radius: 6px; padding: 36px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gray-500); margin-bottom: 8px; }
+  .section-heading { font-size: 28px; font-weight: 700; color: var(--gray-900); margin-bottom: 20px; letter-spacing: -0.5px; }
+  .section-heading.lp { color: var(--lp-primary); }
+  .section-heading.fp { color: var(--fipan-primary); }
+  .section-intro { font-size: 15px; color: var(--gray-700); line-height: 1.7; margin-bottom: 24px; }
+
+  /* CHANNELS */
+  .channels-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 24px; }
+  .channel-card { border: 1px solid var(--gray-200); border-radius: 6px; padding: 22px 20px; background: var(--white); transition: transform 0.2s, box-shadow 0.2s; }
+  .channel-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+  .channel-card .ch-name { font-weight: 700; font-size: 15px; color: var(--gray-900); margin-bottom: 6px; }
+  .channel-card .ch-priority { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .priority-critical { background: #FFE5E5; color: #B40410; }
+  .priority-high { background: #FFF3D6; color: #8B5E00; }
+  .priority-medium { background: #E0F0FF; color: #1B3A5C; }
+  .priority-low { background: var(--gray-100); color: var(--gray-700); }
+  .channel-card .ch-desc { font-size: 12.5px; color: var(--gray-500); line-height: 1.55; margin-bottom: 10px; }
+  .channel-card .ch-cadence { font-size: 11.5px; font-weight: 700; color: var(--gray-900); border-top: 1px solid var(--gray-200); padding-top: 10px; }
+
+  /* CATEGORIES */
+  .categories-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+  .cat-pill { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 6px; border-left: 4px solid; }
+  .cat-pill .cat-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .cat-pill .cat-info { flex: 1; }
+  .cat-pill .cat-name { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
+  .cat-pill .cat-desc { font-size: 11px; color: var(--gray-500); }
+
+  /* MONTH BLOCK */
+  .month-block { background: var(--white); border-radius: 6px; margin-bottom: 24px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .month-header { padding: 22px 32px; color: var(--white); display: flex; justify-content: space-between; align-items: center; }
+  .month-header.lp { background: linear-gradient(135deg, var(--lp-primary) 0%, var(--lp-secondary) 100%); }
+  .month-header.fp { background: linear-gradient(135deg, var(--fipan-primary) 0%, var(--fipan-secondary) 100%); }
+  .month-header .month-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; opacity: 0.85; margin-bottom: 4px; }
+  .month-header .month-name { font-size: 22px; font-weight: 700; }
+  .month-header .month-focus { font-size: 13px; text-align: right; opacity: 0.95; max-width: 60%; }
+  .month-header .month-focus strong { display: block; font-size: 15px; margin-bottom: 4px; }
+
+  .month-body { padding: 28px 32px; }
+  .week-block { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px dashed var(--gray-200); }
+  .week-block:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .week-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .week-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--gray-500); }
+  .week-date { font-size: 12px; color: var(--gray-400); font-weight: 600; }
+
+  .post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .post-card { border: 1px solid var(--gray-200); border-radius: 6px; padding: 18px; background: var(--gray-50); border-left: 4px solid var(--gray-300); transition: all 0.2s; }
+  .post-card:hover { background: var(--white); box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+  .post-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .post-channel { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; padding: 3px 8px; background: var(--gray-900); color: var(--white); border-radius: 3px; }
+  .post-channel.linkedin { background: #0A66C2; }
+  .post-channel.instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+  .post-channel.facebook { background: #1877F2; }
+  .post-channel.youtube { background: #FF0000; }
+  .post-channel.pinterest { background: #BD081C; }
+  .post-format { font-size: 11px; color: var(--gray-500); font-weight: 600; }
+  .post-cat { display: inline-block; padding: 3px 9px; border-radius: 3px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--white); margin-bottom: 10px; }
+  .post-title { font-size: 14.5px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; line-height: 1.35; }
+  .post-content { font-size: 13px; color: var(--gray-700); line-height: 1.6; margin-bottom: 10px; }
+  .post-content em { color: var(--gray-500); font-style: italic; font-size: 12.5px; }
+  .post-cta { font-size: 11.5px; font-weight: 700; color: var(--gray-900); border-top: 1px dashed var(--gray-200); padding-top: 10px; }
+  .post-cta-label { color: var(--gray-500); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 10px; margin-right: 4px; }
+
+  /* EXTENDED CALENDAR */
+  .extended-calendar { background: var(--white); border-radius: 6px; padding: 36px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 30px; }
+  .extended-calendar h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .extended-calendar .desc { font-size: 14px; color: var(--gray-500); margin-bottom: 26px; }
+  .ext-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .ext-month { border: 1px solid var(--gray-200); border-radius: 6px; padding: 18px; background: var(--gray-50); }
+  .ext-month-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gray-500); margin-bottom: 6px; }
+  .ext-month-focus { font-size: 15.5px; font-weight: 700; color: var(--gray-900); margin-bottom: 12px; line-height: 1.3; }
+  .ext-month-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ext-cat-tag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 3px; color: var(--white); text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* KPI */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .kpi-card { text-align: center; padding: 24px 18px; background: var(--gray-50); border-radius: 6px; border-top: 3px solid var(--gray-900); }
+  .kpi-card.lp { border-top-color: var(--lp-primary); }
+  .kpi-card.fp { border-top-color: var(--fipan-primary); }
+  .kpi-num { font-size: 30px; font-weight: 700; color: var(--gray-900); line-height: 1; margin-bottom: 6px; letter-spacing: -1px; }
+  .kpi-num.lp { color: var(--lp-primary); }
+  .kpi-num.fp { color: var(--fipan-primary); }
+  .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 1px; line-height: 1.4; }
+
+  /* FOOTER */
+  footer { background: var(--black); color: var(--gray-300); padding: 40px 0; margin-top: 60px; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-author { font-size: 13px; line-height: 1.7; }
+  .footer-author strong { color: var(--white); }
+  .footer-meta { font-size: 12px; color: var(--gray-500); }
+
+</style>
+</head>
+<body>
+
+<header class="top-header fp">
+  <div class="container top-header-inner">
+    <div>
+      <h1>Piano Editoriale Annuale</h1>
+      <div class="subtitle">Fipan SRL · Il bilaminato Made in South Italy</div>
+    </div>
+    <div class="meta">
+      <strong>Periodo:</strong> Giugno 2026 · Maggio 2027<br>
+      <strong>Versione:</strong> Esempio dimostrativo v.1<br>
+      <strong>A cura di:</strong> Salvo Bilotti
+    </div>
+  </div>
+</header>
+
+<div class="brand-banner">
+  <div class="container brand-banner-inner">
+    <div class="brand-info">
+      <img src="data:image/jpeg;base64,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rNu/X8ZJJsC9R0ieynMXiz0T3eHfNp3veKG01CztmCL0ypX5SoddumT14LjCW4GLc2quvIM7JtCAauinjF6we64e490ZFYXMYMMsavOXlyhSnq0PC6AFspa2Co39zKxnqnv4XbFTz/XC7GK8T8y+PU1OsozZ7dItjisvtzjsSkyYWn9HR9fyF3Tbh6J7vDvm073vPRONw7J8ywBmoecPxJBOILi7nC+9wAhO45kyBqc2548Pee6HqLHQtL67yrKmsK5Nl4YY8C16iuZpGLsLGO/YWumKUA3VZvN70w6mUSsHhfnqaPWXYwGeo/EAQsdJ54GvV9wvTPSYsZrNQ+POfsU/YoMZd5v4n7T8T96n7FBnL1V+J+0/ED+59Rb7/wAQLEN6/ifsU/Yp+4/Eq+z8T9impHVX4n7T8QyADq+p+0/EGUPRT4n7FP2H4mJBvX8TAljmvqZUDkj4n7FBGReL6mBBHV9TUJ1T8RZBdF9cKLydPz98TSUkBpwMzfmRLwcSJx8C7y/o778b6/Ud0FbPBEI0mTBphaHT8v6U+i6iZV4D93O7IgAQyVf4/wCAX//aAAwDAQICAgMCAAAQ8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888865+88888888888888886s0AR7x2+4594+833888+/G/O+u0CS2ZjjUM6z30810Gc726ICcfV/J/8LT3/txmuPufOvOM/wD/AM67+96xnRbzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/2gAIAQMCAT8Q/wBQmlrIFPgQGlXOl5IZ57KB8PX/AMOC9eOmea+DVh1mFiHNV05YEyfJDCmapkETM8F2M1aNmjBBLSzijG+ymZ6wNwqmw448JWfSizhpmq8naHJW2VpC8bCDAAN2ULL3QyBiwiAzxBfhjM3TovI1V5BFTbFLAWhulzcB54QFXq1gC6LzRBmSymbWFDjBKgLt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" alt="Fipan SRL">
+      <div>
+        <div class="brand-label">Brand</div>
+        <div class="brand-name fp">FIPAN SRL</div>
+        <div class="brand-desc">Produttore italiano di pannelli bilaminati B2B · 200+ decori · 6 supporti tecnici · Made in South Italy</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="brand-section">
+  <div class="container">
+
+    <!-- INTRO -->
+    <div class="section-block">
+      <div class="section-title">Strategia editoriale annuale</div>
+      <h2 class="section-heading fp">Fipan SRL · Il bilaminato Made in South Italy</h2>
+      <p class="section-intro">
+        Piano editoriale strutturato per <strong>costruire la presenza digitale Fipan da zero</strong> e posizionare il brand come <strong>produttore italiano di bilaminato decorativo con identità di marchio e visibilità nazionale</strong>.
+        Asset di partenza: 200+ decori, 6 supporti tecnici, sede Lamezia Terme, clienti come Alindar e Progetto Legno per il co-marketing.
+        Tono <strong>professionale, visivo, qualitativo</strong>. Frequenza target: <strong>8 contenuti/mese su Instagram + 4 su Facebook + 4 su LinkedIn + 2 video YouTube/mese</strong>.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card fp"><div class="kpi-num fp">12</div><div class="kpi-label">Mesi · Giu 26 - Mag 27</div></div>
+        <div class="kpi-card fp"><div class="kpi-num fp">11</div><div class="kpi-label">Categorie tematiche</div></div>
+        <div class="kpi-card fp"><div class="kpi-num fp">220+</div><div class="kpi-label">Contenuti/anno totali</div></div>
+        <div class="kpi-card fp"><div class="kpi-num fp">5</div><div class="kpi-label">Canali presidiati</div></div>
+      </div>
+    </div>
+
+    <!-- CANALI -->
+    <div class="section-block">
+      <div class="section-title">Canali presidiati</div>
+      <h2 class="section-heading fp">Strategia multicanale + sito hub</h2>
+      <div class="channels-grid">
+        <div class="channel-card">
+          <div class="ch-name">Instagram</div>
+          <span class="ch-priority priority-critical">● Critica</span>
+          <div class="ch-desc">Canale primario. Showcase delle 200+ finiture, close-up macro, applicazioni reali, co-marketing UGC con clienti.</div>
+          <div class="ch-cadence">4 post + 4 reel / mese</div>
+        </div>
+        <div class="channel-card">
+          <div class="ch-name">LinkedIn</div>
+          <span class="ch-priority priority-high">● Alta</span>
+          <div class="ch-desc">Buyer industriali, costruttori di mobili (Alindar), produttori conto terzi (Progetto Legno), grossisti.</div>
+          <div class="ch-cadence">2 articoli + 2 post / mese</div>
+        </div>
+        <div class="channel-card">
+          <div class="ch-name">Facebook</div>
+          <span class="ch-priority priority-medium">● Media</span>
+          <div class="ch-desc">Showcase prodotto + co-marketing con clienti. Comunicazione di brand "Made in Italy".</div>
+          <div class="ch-cadence">4 post / mese</div>
+        </div>
+        <div class="channel-card">
+          <div class="ch-name">YouTube</div>
+          <span class="ch-priority priority-critical">● Critica SEO</span>
+          <div class="ch-desc">Leva SEO sinergica al nuovo sito. Tour stabilimento, serie tecnica, showcase decori, case study clienti.</div>
+          <div class="ch-cadence">2 video / mese</div>
+        </div>
+        <div class="channel-card">
+          <div class="ch-name">Pinterest</div>
+          <span class="ch-priority priority-medium">● Media (fase 2)</span>
+          <div class="ch-desc">Board per famiglia di decoro. Discovery + ispirazione progettuale per studi di architettura.</div>
+          <div class="ch-cadence">2 board / trimestre</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIE -->
+    <div class="section-block">
+      <div class="section-title">Sistema categorie color-coded</div>
+      <h2 class="section-heading fp">11 categorie tematiche</h2>
+      <p class="section-intro">Ogni contenuto è classificato in una di 11 categorie tematiche, con un colore distintivo per garantire <strong>varietà editoriale e bilanciamento dei temi</strong> nel calendario annuale.</p>
+      <div class="categories-grid">
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-decori);"><span class="cat-dot" style="background: var(--cat-fp-decori);"></span><div class="cat-info"><div class="cat-name">Catalogo Decori</div><div class="cat-desc">200+ finiture per famiglie estetiche</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-supporti);"><span class="cat-dot" style="background: var(--cat-fp-supporti);"></span><div class="cat-info"><div class="cat-name">Supporti Tecnici</div><div class="cat-desc">Listellare, MDF, Truciolare, LSB...</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-clienti);"><span class="cat-dot" style="background: var(--cat-fp-clienti);"></span><div class="cat-info"><div class="cat-name">Case Study Clienti</div><div class="cat-desc">Alindar · Progetto Legno · co-marketing</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-stabilimento);"><span class="cat-dot" style="background: var(--cat-fp-stabilimento);"></span><div class="cat-info"><div class="cat-name">Stabilimento</div><div class="cat-desc">Dietro le quinte produzione Lamezia</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-applicazioni);"><span class="cat-dot" style="background: var(--cat-fp-applicazioni);"></span><div class="cat-info"><div class="cat-name">Applicazioni</div><div class="cat-desc">Mobili · contract · retail · porte</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-trend);"><span class="cat-dot" style="background: var(--cat-fp-trend);"></span><div class="cat-info"><div class="cat-name">Tendenze Arredo</div><div class="cat-desc">Trend decori · moodboard · style</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-education);"><span class="cat-dot" style="background: var(--cat-fp-education);"></span><div class="cat-info"><div class="cat-name">Education Tecnica</div><div class="cat-desc">Guide HPL/CPL · scelta supporto</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-istituzionale);"><span class="cat-dot" style="background: var(--cat-fp-istituzionale);"></span><div class="cat-info"><div class="cat-name">Istituzionale</div><div class="cat-desc">Azienda · milestones · ricorrenze</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-certificazioni);"><span class="cat-dot" style="background: var(--cat-fp-certificazioni);"></span><div class="cat-info"><div class="cat-name">Certificazioni</div><div class="cat-desc">FSC · sostenibilità · qualità</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-eventi);"><span class="cat-dot" style="background: var(--cat-fp-eventi);"></span><div class="cat-info"><div class="cat-name">Eventi & Fiere</div><div class="cat-desc">Salone Mobile · SICAM · settoriali</div></div></div>
+        <div class="cat-pill" style="border-left-color: var(--cat-fp-madeinitaly);"><span class="cat-dot" style="background: var(--cat-fp-madeinitaly);"></span><div class="cat-info"><div class="cat-name">Made in Italy</div><div class="cat-desc">Storytelling brand calabrese italiano</div></div></div>
+      </div>
+    </div>
+
+    <!-- MESE 1 -->
+    <div class="month-block">
+      <div class="month-header fp">
+        <div>
+          <div class="month-label">Mese 01</div>
+          <div class="month-name">Giugno 2026</div>
+        </div>
+        <div class="month-focus">
+          <strong>Focus mensile</strong>
+          Lancio identità Fipan + presentazione gamma 200+ decori e 6 supporti tecnici
+        </div>
+      </div>
+      <div class="month-body">
+
+        <div class="week-block">
+          <div class="week-header"><div class="week-label">Settimana 01</div><div class="week-date">1 - 7 Giugno 2026</div></div>
+          <div class="post-grid">
+            <div class="post-card" style="border-left-color: var(--cat-fp-istituzionale);">
+              <div class="post-meta"><span class="post-channel linkedin">LinkedIn</span><span class="post-format">Articolo lungo</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-istituzionale);">Istituzionale</span>
+              <div class="post-title">Fipan SRL: il bilaminato Made in South Italy per l'industria del mobile</div>
+              <div class="post-content">Articolo manifesto di lancio della pagina LinkedIn Fipan. Presentazione del brand, dei 200+ decori, dei 6 supporti, della produzione su commessa. Tono autorevole, target buyer industriali e contract.<br><em>Apre il piano editoriale Fipan annuale.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Visita il nuovo sito www.fipan.it · richiedi campioni</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-decori);">
+              <div class="post-meta"><span class="post-channel instagram">Instagram</span><span class="post-format">Carosello 6 slide</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-decori);">Decori</span>
+              <div class="post-title">Le 6 famiglie di decori Fipan</div>
+              <div class="post-content">Una slide per famiglia: rovere, materici, lucidi, pietra, fantasia, monocromatici. Per ognuno: close-up macro + esempio applicativo. Apertura di una serie mensile dedicata.<br><em>Hashtag: #Fipan #bilaminati #200decori #madeinitaly</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Salva il post + scopri tutti i decori sul sito</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-stabilimento);">
+              <div class="post-meta"><span class="post-channel youtube">YouTube</span><span class="post-format">Video corporate · 4 min</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-stabilimento);">Stabilimento</span>
+              <div class="post-title">"Tour dello stabilimento Fipan a Lamezia Terme"</div>
+              <div class="post-content">Video di apertura del canale YouTube. Riprese drone esterno + interno: linee di nobilitazione, controlli qualità, finiture in lavorazione. Voiceover professionale che racconta la produzione su commessa.<br><em>Schema VideoObject + trascrizione per SEO. Embed sul nuovo sito home.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Iscriviti al canale per scoprire i prossimi video tecnici</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-madeinitaly);">
+              <div class="post-meta"><span class="post-channel facebook">Facebook</span><span class="post-format">Foto + caption</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-madeinitaly);">Made in Italy</span>
+              <div class="post-title">Ogni giorno produciamo bilaminati Made in South Italy</div>
+              <div class="post-content">Foto stabilimento + caption fornita dal cliente: "Ogni giorno lavoriamo per garantire qualità, affidabilità ed esperienza nella produzione di bilaminati per l'industria del mobile e dell'arredamento. A Lamezia Terme mettiamo passione e competenza al servizio dei nostri clienti".<br><em>Hashtag: #Fipan #bilaminati #industriadelmobile #madeinitaly</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Contattaci · info@fipan.it</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-block">
+          <div class="week-header"><div class="week-label">Settimana 02</div><div class="week-date">8 - 14 Giugno 2026</div></div>
+          <div class="post-grid">
+            <div class="post-card" style="border-left-color: var(--cat-fp-supporti);">
+              <div class="post-meta"><span class="post-channel linkedin">LinkedIn</span><span class="post-format">Post + immagine tecnica</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-supporti);">Supporti</span>
+              <div class="post-title">I 6 supporti del bilaminato Fipan: come scegliere quello giusto</div>
+              <div class="post-content">Post tecnico che presenta i 6 supporti (Listellare, Multistrato Pioppo, Multistrato Okoumé, Truciolare, MDF, LSB) con applicazioni tipiche per ciascuno. Tabella comparativa di peso, lavorabilità, costo, ambito d'uso.<br><em>Tono educativo per buyer e tecnici progettisti.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Scarica la guida completa sui 6 supporti</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-decori);">
+              <div class="post-meta"><span class="post-channel instagram">Instagram</span><span class="post-format">Reel 20" · 9:16</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-decori);">Decori</span>
+              <div class="post-title">Close-up macro: il rovere effetto naturale</div>
+              <div class="post-content">Reel macro su un decoro rovere della collezione Fipan. Inquadratura ravvicinata che mostra venatura e texture al tatto. Musica calma, voiceover che descrive l'applicazione tipica (cucine, soggiorni).<br><em>Apertura serie "I decori al microscopio".</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Scopri i 30+ decori rovere disponibili</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-clienti);">
+              <div class="post-meta"><span class="post-channel facebook">Facebook</span><span class="post-format">Repost + tag</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-clienti);">Case Study</span>
+              <div class="post-title">Le cucine Alindar realizzate con bilaminato Fipan</div>
+              <div class="post-content">Co-marketing: repost di un contenuto pubblicato da Alindar che mostra una cucina con bilaminato Fipan. Tag reciproco. Caption che valorizza la partnership.<br><em>Esempio operativo del loop di co-marketing UGC.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Tag @alindar · scopri i loro modelli</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-stabilimento);">
+              <div class="post-meta"><span class="post-channel instagram">Instagram</span><span class="post-format">Reel 18" · 9:16</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-stabilimento);">Stabilimento</span>
+              <div class="post-title">Time-lapse: una giornata in produzione</div>
+              <div class="post-content">Time-lapse delle linee di nobilitazione: il pannello grezzo che entra, esce bilaminato. Musica energetica. Mostra la dimensione produttiva.<br><em>Trasparenza sul processo.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Vieni a visitare lo stabilimento · prenota consulenza</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-block">
+          <div class="week-header"><div class="week-label">Settimana 03</div><div class="week-date">15 - 21 Giugno 2026</div></div>
+          <div class="post-grid">
+            <div class="post-card" style="border-left-color: var(--cat-fp-decori);">
+              <div class="post-meta"><span class="post-channel linkedin">LinkedIn</span><span class="post-format">Articolo lungo</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-decori);">Decori</span>
+              <div class="post-title">Tendenze 2026 nei bilaminati per cucine: l'ascesa dei materici</div>
+              <div class="post-content">Long-form sui trend dei decori materici (cemento, pietra, terre) per cucine contract e residenziali. Analisi di mercato + casi applicativi della collezione Fipan. Riferimenti Salone del Mobile 2026.<br><em>Tono da analista di settore.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Richiedi campioni dei decori materici Fipan</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-applicazioni);">
+              <div class="post-meta"><span class="post-channel instagram">Instagram</span><span class="post-format">Carosello 4 slide</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-applicazioni);">Applicazioni</span>
+              <div class="post-title">Bilaminato Fipan in 4 ambienti diversi</div>
+              <div class="post-content">4 slide con 4 applicazioni: cucina · armadio · contract alberghiero · porte. Per ognuno: foto applicazione + decoro/supporto Fipan utilizzato.<br><em>Mostra la versatilità del prodotto.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Salva e scopri il tuo ambiente preferito</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-supporti);">
+              <div class="post-meta"><span class="post-channel youtube">YouTube</span><span class="post-format">Video tecnico · 2 min</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-supporti);">Supporti</span>
+              <div class="post-title">"Il supporto MDF Fipan: caratteristiche e applicazioni"</div>
+              <div class="post-content">Primo video della serie "Il Bilaminato Spiegato". Episodio dedicato all'MDF: produzione, varianti (standard/ignifugo/idrofugo), applicazioni tipiche. Schema VideoObject SEO.<br><em>Embed nella pagina supporti del sito.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Vedi tutti i 6 supporti sul sito Fipan.it</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-trend);">
+              <div class="post-meta"><span class="post-channel instagram">Instagram</span><span class="post-format">Reel 22" · 9:16</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-trend);">Tendenze</span>
+              <div class="post-title">"Il decoro dell'estate 2026: rovere chiaro spazzolato"</div>
+              <div class="post-content">Reel su un decoro stagionale, con close-up macro + applicazione su mobile finito. Tono ispirazionale, musica calda.<br><em>Apertura della serie "Il decoro del mese".</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Richiedi un campione del decoro del mese</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-block">
+          <div class="week-header"><div class="week-label">Settimana 04</div><div class="week-date">22 - 30 Giugno 2026</div></div>
+          <div class="post-grid">
+            <div class="post-card" style="border-left-color: var(--cat-fp-clienti);">
+              <div class="post-meta"><span class="post-channel linkedin">LinkedIn</span><span class="post-format">Case study + foto</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-clienti);">Case Study</span>
+              <div class="post-title">Progetto Legno + Fipan: la filiera Calabra del mobile in conto terzi</div>
+              <div class="post-content">Case study della collaborazione con Progetto Legno: come usano il bilaminato Fipan per produrre mobili per altri marchi italiani. Tag azienda + foto progetto.<br><em>Co-marketing strutturale + storytelling di filiera.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Vuoi diventare nostro cliente? Prenota consulenza</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-decori);">
+              <div class="post-meta"><span class="post-channel instagram">Instagram</span><span class="post-format">Reel 18" · 9:16</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-decori);">Decori</span>
+              <div class="post-title">"5 decori monocromatici per il design contemporaneo"</div>
+              <div class="post-content">Reel rapido con 5 decori monocromatici (bianco, nero, antracite, grigio cemento, beige). Per ognuno: 2 secondi di close-up + applicazione su mobile.<br><em>Esempio della famiglia "monocromatici".</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Salva e abbinali al tuo prossimo progetto</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-education);">
+              <div class="post-meta"><span class="post-channel facebook">Facebook</span><span class="post-format">Post + immagine tecnica</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-education);">Education</span>
+              <div class="post-title">HPL, CPL o melaminico? La differenza in 3 punti</div>
+              <div class="post-content">Post educativo con infografica che spiega le 3 tecnologie di rivestimento, applicazioni tipiche, fascia di prezzo. Tono accessibile per professionisti di settore.<br><em>Apertura serie "Il bilaminato spiegato semplice".</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Leggi la guida completa sul blog Fipan</div>
+            </div>
+            <div class="post-card" style="border-left-color: var(--cat-fp-istituzionale);">
+              <div class="post-meta"><span class="post-channel instagram">Instagram</span><span class="post-format">Story permanente · highlight</span></div>
+              <span class="post-cat" style="background: var(--cat-fp-istituzionale);">Istituzionale</span>
+              <div class="post-title">Lancio nuovo sito Fipan.it</div>
+              <div class="post-content">Story con countdown → annuncio del lancio del nuovo sito. Highlight permanente "Sito Web" salvata sul profilo. Anteprime delle pagine principali (homepage, catalogo, supporti).<br><em>Spinta sul sito + lead generation.</em></div>
+              <div class="post-cta"><span class="post-cta-label">CTA</span>Vai sul sito · scopri 200+ decori online</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PALINSESTO ANNUALE -->
+    <div class="extended-calendar">
+      <div class="section-title">Palinsesto annuale</div>
+      <h3>Focus mensile · Giugno 2026 - Maggio 2027</h3>
+      <p class="desc">Sintesi delle 12 settimane editoriali con focus prodotto + temi ricorrenti. Il primo trimestre è dedicato al lancio dell'identità Fipan e alla costruzione della SEO via YouTube + sito.</p>
+      <div class="ext-grid">
+        <div class="ext-month"><div class="ext-month-name">Giugno 2026</div><div class="ext-month-focus">Lancio brand · Identità Fipan + 200 decori</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-istituzionale);">Istituzionale</span><span class="ext-cat-tag" style="background: var(--cat-fp-decori);">Decori</span><span class="ext-cat-tag" style="background: var(--cat-fp-stabilimento);">BTS</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Luglio 2026</div><div class="ext-month-focus">Famiglia Rovere · 30+ decori naturali</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-decori);">Decori</span><span class="ext-cat-tag" style="background: var(--cat-fp-trend);">Tendenze</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Agosto 2026</div><div class="ext-month-focus">Estate · Mantenimento + storytelling Made in Italy</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-madeinitaly);">Made in Italy</span><span class="ext-cat-tag" style="background: var(--cat-fp-istituzionale);">Istituz.</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Settembre 2026</div><div class="ext-month-focus">Famiglia Materici · cemento, pietra, terre</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-decori);">Decori</span><span class="ext-cat-tag" style="background: var(--cat-fp-trend);">Tendenze</span><span class="ext-cat-tag" style="background: var(--cat-fp-applicazioni);">Applic.</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Ottobre 2026</div><div class="ext-month-focus">Supporti tecnici + Fiera SICAM Pordenone</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-supporti);">Supporti</span><span class="ext-cat-tag" style="background: var(--cat-fp-eventi);">SICAM</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Novembre 2026</div><div class="ext-month-focus">Contract regolamentato · ignifugo + idrofugo</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-supporti);">Supporti</span><span class="ext-cat-tag" style="background: var(--cat-fp-applicazioni);">Applic.</span><span class="ext-cat-tag" style="background: var(--cat-fp-clienti);">Clienti</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Dicembre 2026</div><div class="ext-month-focus">Bilancio anno + auguri + storytelling clienti</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-istituzionale);">Istituz.</span><span class="ext-cat-tag" style="background: var(--cat-fp-clienti);">Clienti</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Gennaio 2027</div><div class="ext-month-focus">Famiglia Lucidi e Gloss · l'eleganza specchiante</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-decori);">Decori</span><span class="ext-cat-tag" style="background: var(--cat-fp-trend);">Tendenze</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Febbraio 2027</div><div class="ext-month-focus">Famiglia Pietra · effetti minerali per progetti contemporanei</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-decori);">Decori</span><span class="ext-cat-tag" style="background: var(--cat-fp-applicazioni);">Applic.</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Marzo 2027</div><div class="ext-month-focus">Famiglia Fantasia + Stampa Digitale</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-decori);">Decori</span><span class="ext-cat-tag" style="background: var(--cat-fp-applicazioni);">Applic.</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Aprile 2027</div><div class="ext-month-focus">Salone del Mobile Milano · presenza + reel live</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-eventi);">Eventi</span><span class="ext-cat-tag" style="background: var(--cat-fp-trend);">Tendenze</span><span class="ext-cat-tag" style="background: var(--cat-fp-clienti);">Clienti</span></div></div>
+        <div class="ext-month"><div class="ext-month-name">Maggio 2027</div><div class="ext-month-focus">Anno 1 · 200+ decori in 12 mesi · bilancio Fipan</div><div class="ext-month-cats"><span class="ext-cat-tag" style="background: var(--cat-fp-istituzionale);">Istituz.</span><span class="ext-cat-tag" style="background: var(--cat-fp-decori);">Decori</span><span class="ext-cat-tag" style="background: var(--cat-fp-madeinitaly);">Made Italy</span></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-author">
+      <strong>A cura di: Salvo Bilotti</strong><br>
+      Digital Strategist · PagineSì
+    </div>
+    <div class="footer-meta">
+      Piano Editoriale Annuale Fipan SRL · Documento riservato<br>
+      Periodo: Giugno 2026 · Maggio 2027 · Versione esempio dimostrativo
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
